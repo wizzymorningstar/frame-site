@@ -1,0 +1,7 @@
+.env
+_conferir/
+verificacao/
+referencias/
+*.log
+.DS_Store
+Thumbs.db

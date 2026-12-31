@@ -1,0 +1,481 @@
+/* FRAME — Produtora Audiovisual (Site Oficial)
+   Paleta estrita da marca: Preto/Grafite Cinema + Branco + Amarelo FRAME (#FBB901) */
+
+:root {
+  --mundo: #141108;
+  --mundo-luz: #7A5600;
+  --escuro: #0E1014;
+  --breu: #08090C;
+  --superficie: #15171D;
+  --acento: #FBB901;
+  --acento-suave: #D99B00;
+  --acento-tinta: #141106;
+  --tinta-clara: #F5F5F7;
+  --tinta-muted: rgba(245, 245, 247, .68);
+  --titulo: "Barlow Condensed", "Arial Narrow", "Arial Black", sans-serif;
+  --texto: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --margem: clamp(20px, 5.5vw, 88px);
+  --mola: cubic-bezier(.34, 1.56, .64, 1);
+  --suave: cubic-bezier(.2, .8, .2, 1);
+  /* tela padrão normalizada da Sony FX30 e Lente Cinema: 1000 x 1200 */
+  --proporcao: 1000 / 1200;
+  --proporcao-n: 0.83333;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--texto); font-size: 16px; line-height: 1.55; color: var(--tinta-clara); background: var(--breu); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+main { overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+em, i { font-style: normal; }
+ul { list-style: none; }
+:focus-visible { outline: 2.5px solid var(--acento); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- peças comuns ---------- */
+
+.titulo { font: 900 clamp(44px, 6vw, 94px)/.92 var(--titulo); text-transform: uppercase; letter-spacing: -.01em; color: #fff; text-wrap: balance; }
+.titulo em { font-style: normal; color: var(--acento); }
+
+/* Substitui a antiga fonte manuscrita/marcador por Inter Regular com tracking amplo e moderno */
+.subtitulo-editorial {
+  font-family: var(--texto);
+  font-weight: 400;
+  font-size: clamp(12.5px, 1vw, 14.5px);
+  line-height: 1.5;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--acento);
+  margin-top: 16px;
+}
+
+.track-tag { display: inline-flex; align-items: center; gap: 8px; font: 700 11.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--acento); margin-bottom: 14px; }
+.track-tag::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--acento); }
+
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 26px; border-radius: 999px; font: 600 14.5px/1 var(--texto); letter-spacing: .02em; text-decoration: none; white-space: nowrap; transition: transform .25s var(--mola), background-color .25s, color .25s, box-shadow .25s; }
+.botao:hover { transform: translateY(-2px) scale(1.03); }
+.botao:active { transform: scale(.97); }
+.botao-acento { background: var(--acento); color: var(--acento-tinta); box-shadow: 0 10px 26px rgba(251, 185, 1, .2); }
+.botao-fio { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .36); background: rgba(255, 255, 255, .03); }
+.botao-fio:hover { background: #fff; color: var(--acento-tinta); }
+.cartao-linha { font: 700 11.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--acento); }
+
+/* ---------- revelações (só com JS) ---------- */
+
+.js [data-revela] { opacity: 0; transition: opacity .85s var(--suave), transform .85s var(--suave); }
+.js [data-revela="subir"] { transform: translateY(32px); }
+.js [data-revela="crescer"] { transform: scale(.68) rotate(-8deg); }
+.js [data-revela].visto { opacity: 1; transform: none; }
+
+.js [data-letras] .l { display: inline-block; opacity: 0; transform: translateY(.5em) rotateX(-80deg); transform-origin: 50% 100%; transition: opacity .45s ease-out, transform .65s var(--suave); transition-delay: calc(var(--i) * 22ms); }
+.js [data-letras] .p { display: inline-block; white-space: nowrap; perspective: 600px; }
+.js [data-letras].visto .l { opacity: 1; transform: none; }
+
+/* ---------- menu ---------- */
+
+.menu { position: fixed; top: 14px; left: var(--margem); right: var(--margem); z-index: 60; display: flex; align-items: center; gap: 22px; padding: 8px 10px 8px 20px; border-radius: 999px; color: #fff; background: rgba(12, 13, 16, .48); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); transition: background-color .35s, box-shadow .35s; }
+.menu.rolou { background: rgba(10, 11, 14, .92); box-shadow: 0 12px 34px rgba(0, 0, 0, .48), inset 0 0 0 1px rgba(251, 185, 1, .16); }
+.marca { display: inline-flex; align-items: center; text-decoration: none; flex: none; }
+.marca img { height: 25px; width: auto; }
+.menu-timecode { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .05); font: 600 11.5px/1 var(--mono); letter-spacing: .05em; color: rgba(255, 255, 255, .84); }
+.rec-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--acento); box-shadow: 0 0 8px var(--acento); animation: pisca 1.6s ease-in-out infinite; }
+@keyframes pisca { 0%, 100% { opacity: 1; } 50% { opacity: .28; } }
+.tc-fps { font-size: 10px; opacity: .55; padding-left: 6px; border-left: 1px solid rgba(255, 255, 255, .16); }
+.menu-links { display: flex; gap: 26px; margin-left: auto; }
+.menu-links a { font: 400 13.5px/1 var(--texto); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; opacity: .8; padding: 8px 2px; transition: opacity .2s, color .2s; }
+.menu-links a:hover { opacity: 1; color: var(--acento); }
+.menu .botao { min-height: 40px; padding: 0 18px; font-size: 13.5px; box-shadow: none; }
+
+/* ---------- CENA 1: TOPO (Premiere timeline + logo FRAME gigante + Sony FX30 / Lente) ---------- */
+
+.topo {
+  --mx: 0; --my: 0;
+  --produto-h: min(74vh, 52vw);
+  position: relative; z-index: 5;
+  height: 100vh; height: 100svh; min-height: 660px;
+  background: var(--mundo); color: #fff;
+}
+.topo-fundo { position: absolute; inset: 0; overflow: hidden; }
+
+/* Canvas animado da timeline do Premiere Pro (exclusivamente grafite + amarelo FRAME) */
+.timeline-bg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .56; pointer-events: none; }
+.timeline-fallback {
+  position: absolute; inset: 0; pointer-events: none; opacity: .26;
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,.04) 0 1px, transparent 1px 44px),
+    linear-gradient(90deg, transparent 10%, rgba(251,185,1,.28) 10% 34%, transparent 34% 40%, rgba(255,255,255,.14) 40% 72%, transparent 72%) 0 38% / 100% 24px no-repeat,
+    linear-gradient(90deg, transparent 18%, rgba(251,185,1,.24) 18% 58%, transparent 58% 64%, rgba(251,185,1,.18) 64% 92%, transparent 92%) 0 64% / 100% 28px no-repeat,
+    linear-gradient(90deg, transparent 52%, rgba(251,185,1,.65) 52% 52.15%, transparent 52.15%);
+}
+.js .timeline-fallback { display: none; }
+.topo-vinheta {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, rgba(8, 9, 12, .95) 0%, rgba(8, 9, 12, .72) 24%, rgba(8, 9, 12, .14) 56%, rgba(8, 9, 12, .48) 100%),
+    radial-gradient(ellipse 80% 70% at 50% 45%, rgba(8, 9, 12, .06), rgba(8, 9, 12, .64) 85%);
+}
+.topo-brilho { position: absolute; left: 50%; top: 48%; width: 96vmin; height: 96vmin; transform: translate(-50%, -50%); background: radial-gradient(circle, var(--mundo-luz), transparent 64%); opacity: .48; mix-blend-mode: screen; }
+
+/* Logo FRAME gigante atrás da câmera / lente */
+.palavra-logo {
+  position: absolute; left: 0; right: 0; margin-inline: auto;
+  top: 10.5vh; width: min(58vw, 780px);
+  display: flex; justify-content: center; pointer-events: none;
+  filter: drop-shadow(0 26px 52px rgba(0, 0, 0, .62));
+}
+.palavra-logo img { width: 100%; height: auto; opacity: .96; }
+.js .palavra-logo { transform: translateY(14%); opacity: 0; transition: transform .95s var(--suave) .15s, opacity .6s ease .15s; }
+.pronto .palavra-logo { transform: none; opacity: 1; }
+
+/* Régua de timecode na base do topo */
+.regua-premiere {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 34px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--margem);
+  background: rgba(14, 16, 20, .96);
+  border-top: 1px solid rgba(251, 185, 1, .2);
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  font: 500 11px/1 var(--mono); color: rgba(255, 255, 255, .44);
+  background-image: repeating-linear-gradient(90deg, rgba(251, 185, 1, .22) 0 1px, transparent 1px 18px);
+  background-size: 100% 8px; background-position: top; background-repeat: no-repeat;
+}
+
+/* Equipamentos flutuantes por opção */
+.flutuantes { position: absolute; inset: 0; pointer-events: none; }
+.flut { position: absolute; opacity: 0; transform: translate(calc(var(--mx) * var(--d) * 1px), calc(var(--my) * var(--d) * 1px)) scale(.35) rotate(-32deg); transition: opacity .45s ease, transform .8s var(--mola); }
+.flut img { width: 100%; animation: boia 6.4s ease-in-out infinite; filter: drop-shadow(0 22px 20px rgba(0, 0, 0, .55)); }
+.f1 { left: 4%; top: 15%; width: clamp(86px, 10.5vw, 172px); }
+.f2 { right: 5%; top: 17%; width: clamp(72px, 8.5vw, 142px); }
+.f3 { left: 1.5%; bottom: 38%; width: clamp(64px, 7.2vw, 118px); filter: blur(2.5px); opacity: 0; }
+.f4 { right: 20%; top: 44%; width: clamp(64px, 7.5vw, 124px); filter: blur(1.2px); }
+.f2 img { animation-duration: 7.6s; animation-delay: -2s; }
+.f3 img { animation-duration: 8.8s; animation-delay: -4s; }
+.f4 img { animation-duration: 5.4s; animation-delay: -1s; }
+@keyframes boia { 0%, 100% { transform: translateY(-8px) rotate(-2.5deg); } 50% { transform: translateY(8px) rotate(3deg); } }
+html:not(.js) .flutuantes.ativo .flut,
+.pronto .flutuantes.ativo .flut { opacity: .94; transform: translate(calc(var(--mx) * var(--d) * 1px), calc(var(--my) * var(--d) * 1px)) scale(1) rotate(0deg); }
+.pronto .flutuantes.ativo .f2 { transition-delay: .08s; }
+.pronto .flutuantes.ativo .f3 { transition-delay: .16s; }
+.pronto .flutuantes.ativo .f4 { transition-delay: .22s; }
+
+/* Vaga e o produto viajante (FX30 ou Lente Cinema) */
+.vaga {
+  position: absolute; z-index: 6;
+  height: var(--produto-h);
+  width: calc(var(--produto-h) * var(--proporcao-n));
+  left: calc(50% - var(--produto-h) * var(--proporcao-n) / 2);
+  bottom: 7vh; pointer-events: none;
+}
+.js .vaga { opacity: 0; transform: translateY(8vh) scale(.9); filter: blur(12px); transition: opacity .7s ease .35s, transform 1s var(--suave) .35s, filter .8s ease .35s; }
+.pronto .vaga { opacity: 1; transform: none; filter: none; }
+.viajante { position: absolute; inset: 0; transform-origin: 50% 100%; will-change: transform; filter: drop-shadow(0 36px 34px rgba(0, 0, 0, .65)); }
+.produto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 0; transform: translateX(22%) rotate(8deg) scale(.92); transition: transform .72s var(--suave), opacity .38s ease; }
+.produto.ativo { opacity: 1; transform: none; }
+.produto.saindo { opacity: 0; transform: translateX(-24%) rotate(-10deg) scale(.92); }
+
+/* Textos e trocador do topo */
+.topo-texto { position: absolute; z-index: 7; left: var(--margem); bottom: 8vh; width: min(26vw, calc(50vw - var(--produto-h) * .38 - var(--margem))); min-width: 220px; container-type: inline-size; text-shadow: 0 2px 18px rgba(0, 0, 0, .75); }
+.rotulo { font: 400 12px/1.2 var(--texto); letter-spacing: .2em; text-transform: uppercase; margin-bottom: 14px; color: rgba(255, 255, 255, .92); }
+.rotulo span { color: var(--acento); }
+.variante-textos { display: grid; }
+.variante-texto { grid-area: 1 / 1; opacity: 0; transform: translateY(14px); transition: opacity .38s ease, transform .48s var(--suave); pointer-events: none; }
+.variante-texto.ativo { opacity: 1; transform: none; transition-delay: .12s; pointer-events: auto; }
+.variante-nome { font: 900 clamp(28px, 14cqw, 56px)/.94 var(--titulo); text-transform: uppercase; }
+.variante-nome em { display: block; font-style: normal; color: var(--acento); }
+.variante-desc { margin-top: 12px; font-size: clamp(14px, 1vw, 15.5px); max-width: 32ch; color: rgba(255, 255, 255, .82); }
+.topo-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.js .topo-texto, .js .topo-lado { opacity: 0; transform: translateY(18px); transition: opacity .55s ease .7s, transform .65s var(--suave) .7s; }
+.pronto .topo-texto, .pronto .topo-lado { opacity: 1; transform: none; }
+
+.topo-lado { position: absolute; z-index: 7; right: var(--margem); bottom: 10vh; width: min(21vw, calc(50vw - var(--produto-h) * .38 - var(--margem))); min-width: 190px; }
+.lado-titulo { font: 400 12px/1.55 var(--texto); letter-spacing: .18em; text-transform: uppercase; color: rgba(255, 255, 255, .84); }
+.trocador { display: flex; gap: 12px; margin-top: 14px; }
+.trocador button { position: relative; width: clamp(64px, 5.6vw, 82px); aspect-ratio: 1; border-radius: 18px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); overflow: hidden; transition: background-color .25s, box-shadow .25s, transform .3s var(--mola); }
+.trocador button:hover { transform: translateY(-3px); background: rgba(251, 185, 1, .12); }
+.trocador button[aria-pressed="true"] { background: rgba(251, 185, 1, .14); box-shadow: inset 0 0 0 2px var(--acento), 0 8px 22px rgba(0, 0, 0, .45); }
+.trocador img { position: absolute; left: 8%; width: 84%; bottom: 4%; }
+.trocador span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- CENA 2: APRESENTAÇÃO (o equipamento viaja e pousa aqui) ---------- */
+
+.apresenta {
+  position: relative; z-index: 2;
+  background: var(--escuro); color: #fff;
+  display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: center; gap: 5vw;
+  padding: clamp(110px, 16vh, 180px) var(--margem) clamp(110px, 16vh, 170px);
+}
+.apresenta-tracks { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 var(--margem) 22px; pointer-events: none; opacity: .55; display: grid; gap: 6px; }
+.track-line { position: relative; height: 18px; display: flex; align-items: center; border-radius: 4px; background: rgba(255, 255, 255, .03); }
+.track-line span { font: 700 10px/1 var(--mono); padding: 0 8px; color: rgba(251, 185, 1, .75); }
+.track-line i { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; }
+.v-track i { background: rgba(251, 185, 1, .28); border: 1px solid rgba(251, 185, 1, .52); }
+.a-track i { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .24); }
+
+.parada { position: relative; justify-self: center; height: min(64vh, 46vw); aspect-ratio: var(--proporcao); }
+.parada .produto { filter: drop-shadow(0 32px 28px rgba(0, 0, 0, .55)); }
+.viagem .parada:not(.chegou) .produto { visibility: hidden; }
+.em-volta { position: absolute; z-index: 1; filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .5)); }
+.e1 { left: -14%; top: 34%; width: 30%; }
+.e2 { right: -10%; top: 10%; width: 28%; }
+.apresenta .titulo em { display: block; }
+.pontos { margin-top: 32px; display: grid; gap: 12px; max-width: 540px; }
+.pontos li { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 16px; background: rgba(255, 255, 255, .035); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.pontos b { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: var(--acento); color: var(--acento-tinta); font: 700 13px/1 var(--mono); }
+.pontos strong { display: block; font: 800 22px/1.1 var(--titulo); text-transform: uppercase; letter-spacing: .01em; }
+.pontos span { font-size: 14.5px; color: var(--tinta-muted); }
+
+/* ---------- CENA 3: CARROSSEL CINEMATOGRÁFICO DE FRAMES (layout referência BLUE ROOM) ---------- */
+
+.projetos {
+  position: relative; z-index: 3;
+  background: linear-gradient(180deg, #090A0D 0%, #0E0D09 55%, #08090C 100%);
+  padding: clamp(96px, 14vh, 150px) 0 clamp(96px, 14vh, 150px);
+  overflow: hidden;
+}
+.projetos-topo {
+  padding: 0 var(--margem);
+  margin-bottom: clamp(40px, 6vh, 64px);
+  text-align: center;
+}
+.projetos-topo .subtitulo-editorial { margin-inline: auto; }
+
+.carrossel { position: relative; width: 100%; }
+.carrossel-palco {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(64vw, 940px)) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 34px);
+  width: 100%;
+}
+
+/* Frames laterais (peek esquerda/direita, escurecidos como na referência) */
+.carrossel-peek {
+  position: relative;
+  height: min(36vw, 440px);
+  max-height: 440px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #000;
+  opacity: .34;
+  transition: opacity .35s ease, transform .45s var(--suave);
+}
+.carrossel-peek:hover { opacity: .62; }
+.carrossel-peek img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); }
+.peek-esq { border-radius: 0 4px 4px 0; }
+.peek-dir { border-radius: 4px 0 0 4px; }
+
+/* Frame central em destaque (16:9 cinema, com botão circular no topo direito e legenda editorial embaixo) */
+.carrossel-principal {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #000;
+  cursor: zoom-in;
+  box-shadow: 0 36px 80px rgba(0, 0, 0, .72), 0 0 0 1px rgba(251, 185, 1, .16);
+}
+.carrossel-principal img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: opacity .45s ease, transform .65s var(--suave);
+}
+.carrossel-principal.trocando img { opacity: .25; transform: scale(1.03); }
+.slide-grad {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(8, 9, 12, .86) 0%, rgba(8, 9, 12, .22) 38%, rgba(8, 9, 12, .12) 100%);
+}
+
+/* Legenda editorial no canto inferior esquerdo */
+.slide-legenda {
+  position: absolute; left: clamp(20px, 3vw, 40px); bottom: clamp(20px, 3vw, 36px); right: 24px;
+  pointer-events: none;
+}
+.slide-legenda h3 {
+  font: 600 clamp(20px, 2.1vw, 30px)/1.1 var(--texto);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.slide-legenda p {
+  margin-top: 8px;
+  font: 400 13px/1.3 var(--texto);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+/* Controles minimalistas abaixo do carrossel */
+.carrossel-controles {
+  margin-top: 32px;
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+}
+.car-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: #fff; font-size: 18px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22);
+  transition: background-color .25s, color .25s, box-shadow .25s, transform .25s var(--mola);
+}
+.car-btn:hover { background: var(--acento); color: var(--acento-tinta); box-shadow: none; transform: scale(1.08); }
+.car-indicadores { display: flex; gap: 10px; align-items: center; }
+.car-dot { width: 28px; height: 3px; border-radius: 99px; background: rgba(255, 255, 255, .22); transition: background-color .3s, width .3s; }
+.car-dot.ativo { width: 48px; background: var(--acento); }
+.car-contador { font: 600 12px/1 var(--mono); letter-spacing: .1em; color: rgba(255, 255, 255, .6); }
+
+/* ---------- CENA 4: NA ILHA (cena presa curta — somente grafite + amarelo) ---------- */
+
+.destaque { position: relative; background: var(--breu); color: #fff; }
+.js .destaque[data-etapa] { height: calc(var(--telas, 2.3) * 100vh); }
+.palco {
+  position: sticky; top: 0; min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center; overflow: hidden;
+  background: radial-gradient(ellipse 56% 65% at 74% 50%, color-mix(in srgb, var(--mundo-luz) 42%, var(--breu)), var(--breu) 72%);
+}
+.destaque-miolo { width: 100%; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: center; gap: 3vw; padding: 80px var(--margem) 52px; }
+.destaque .titulo { font-size: clamp(38px, 4.6vw, 72px); }
+.destaque-tc { margin-bottom: 14px; }
+.acende { margin-top: 28px; display: grid; gap: 10px; }
+.acende li { position: relative; padding-left: .72em; font: 900 clamp(22px, 2.75vw, 42px)/1.12 var(--titulo); text-transform: uppercase; white-space: nowrap; color: #fff; transition: color .4s ease, transform .45s var(--suave); }
+.acende li::before { content: ""; position: absolute; left: 0; top: .4em; width: .26em; height: .26em; border-radius: 3px; background: var(--acento); transition: transform .38s var(--mola), opacity .3s; }
+.destaque[data-etapa] .acende li { color: rgba(255, 255, 255, .16); transform: translateX(-10px); }
+.destaque[data-etapa] .acende li::before { transform: scale(0); opacity: 0; }
+.destaque[data-etapa] .acende li.acesa { color: #fff; transform: none; }
+.destaque[data-etapa] .acende li.acesa::before { transform: none; opacity: 1; }
+.destaque-produto { justify-self: center; width: min(100%, 54vh, 450px); aspect-ratio: var(--proporcao); }
+.destaque-produto img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 36px 34px rgba(0, 0, 0, .6)); transform: rotate(calc(-6deg + var(--progresso, .5) * 12deg)) scale(calc(.88 + var(--progresso, .5) * .16)); }
+.ilha-playhead-bar { position: absolute; left: var(--margem); right: var(--margem); bottom: 26px; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.ilha-playhead-fill { height: 100%; width: calc(var(--progresso, .5) * 100%); background: linear-gradient(90deg, rgba(251, 185, 1, .35), var(--acento)); border-radius: inherit; }
+
+/* ---------- CENA 5: FECHO (timeline viva do Premiere repetida ao fundo, sem câmeras) ---------- */
+
+.fecho {
+  position: relative;
+  min-height: 76vh;
+  display: grid; place-items: center;
+  background: var(--mundo); color: #fff; text-align: center;
+  padding: clamp(110px, 16vh, 175px) var(--margem) clamp(110px, 16vh, 175px);
+  overflow: hidden;
+  border-top: 1px solid rgba(251, 185, 1, .16);
+}
+.fecho-fundo { position: absolute; inset: 0; overflow: hidden; }
+.fecho-vinheta {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 72% 72% at 50% 50%, rgba(8, 9, 12, .45), rgba(8, 9, 12, .92) 86%),
+    linear-gradient(180deg, rgba(8, 9, 12, .7) 0%, rgba(8, 9, 12, .25) 50%, rgba(8, 9, 12, .85) 100%);
+}
+.fecho-brilho { position: absolute; left: 50%; top: 50%; width: 82vmin; height: 82vmin; transform: translate(-50%, -50%); background: radial-gradient(circle, var(--mundo-luz), transparent 64%); opacity: .45; mix-blend-mode: screen; }
+.fecho-conteudo { position: relative; z-index: 2; max-width: 780px; }
+.selo-fecho { display: inline-block; padding: 8px 18px; border-radius: 999px; background: var(--acento); color: var(--acento-tinta); font: 700 11.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 22px; }
+.fecho .titulo { max-width: 15ch; margin: 0 auto; }
+.fecho .titulo em { display: block; }
+.fecho-sub { color: rgba(255, 255, 255, .82); margin-top: 22px; }
+.fecho-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+
+/* ---------- RODAPÉ OFICIAL FRAME (limpo, sem a logo gigante) ---------- */
+
+.rodape { background: var(--breu); color: #fff; padding: clamp(56px, 8vh, 88px) var(--margem) clamp(32px, 5vh, 48px); border-top: 1px solid rgba(255, 255, 255, .08); }
+.rodape-colunas { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 32px; }
+.rodape h3 { font: 700 11.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--acento); margin-bottom: 14px; }
+.rodape a { display: block; text-decoration: none; opacity: .76; font-size: 14.5px; padding: 5px 0; transition: opacity .2s, color .2s; }
+.rodape a:hover { opacity: 1; color: var(--acento); }
+.rodape p { font-size: 14.5px; opacity: .72; max-width: 38ch; margin-top: 14px; }
+.rodape .marca img { height: 32px; width: auto; }
+.rodape-base {
+  margin-top: clamp(36px, 6vh, 56px);
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, .07);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  font: 400 11.5px/1 var(--texto); letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .44);
+}
+
+/* ---------- LIGHTBOX ---------- */
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 90;
+  display: grid; place-items: center; padding: 24px;
+  background: rgba(6, 7, 10, .92); backdrop-filter: blur(12px);
+}
+.lightbox[hidden] { display: none; }
+.lightbox-fechar {
+  position: absolute; top: 20px; right: 24px;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: rgba(255, 255, 255, .1); color: #fff; font-size: 18px;
+  transition: background-color .2s, color .2s;
+}
+.lightbox-fechar:hover { background: var(--acento); color: var(--acento-tinta); }
+.lightbox-caixa { max-width: min(92vw, 1180px); width: 100%; }
+.lightbox-caixa img { width: 100%; max-height: 78vh; object-fit: contain; border-radius: 4px; box-shadow: 0 30px 80px rgba(0, 0, 0, .8); }
+.lightbox-caixa figcaption { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: baseline; }
+.lightbox-caixa strong { font: 600 16px/1.2 var(--texto); letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+.lightbox-caixa span { font: 400 12px/1.2 var(--texto); letter-spacing: .18em; text-transform: uppercase; color: var(--acento); }
+
+/* ---------- TELAS MÉDIAS ---------- */
+
+@media (max-width: 1120px) {
+  .menu-links { display: none; }
+  .menu .botao { margin-left: auto; }
+}
+
+/* ---------- CELULAR ---------- */
+
+@media (max-width: 760px) {
+  body { font-size: 15px; }
+  .menu { top: 10px; left: 12px; right: 12px; gap: 10px; padding: 6px 8px 6px 14px; }
+  .marca img { height: 22px; }
+  .menu-timecode { display: none; }
+  .menu .botao { margin-left: auto; min-height: 38px; padding: 0 14px; font-size: 13px; }
+
+  .topo { --produto-h: min(80vw, 41svh); min-height: 680px; }
+  .palavra-logo { top: 10svh; width: 90vw; }
+  .vaga { bottom: auto; top: 10.5svh; }
+  .regua-premiere span:nth-child(even) { display: none; }
+  .f1 { left: -2%; top: 9%; width: 22vw; }
+  .f2 { right: -2%; top: 27%; width: 19vw; }
+  .f3 { left: -4%; bottom: auto; top: 36%; width: 20vw; }
+  .f4 { display: none; }
+  .topo-texto { left: 20px; right: 20px; width: auto; min-width: 0; bottom: auto; top: calc(10.5svh + var(--produto-h) + 6px); }
+  .rotulo { margin-bottom: 6px; font-size: 10.5px; }
+  .variante-nome { font-size: 32px; }
+  .variante-nome em { display: inline; }
+  .variante-desc { margin-top: 6px; font-size: 14px; max-width: none; }
+  .topo-acoes { margin-top: 12px; }
+  .topo-acoes .botao { flex: 1; min-height: 44px; padding: 0 14px; font-size: 13.5px; }
+  .topo-lado { left: 20px; right: 20px; width: auto; bottom: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .lado-titulo br { display: none; }
+  .lado-titulo { font-size: 11px; }
+  .trocador { margin-top: 0; gap: 10px; }
+  .trocador button { width: 54px; border-radius: 14px; }
+
+  .apresenta { grid-template-columns: 1fr; gap: 14px; padding-top: 90px; }
+  .parada { height: min(46svh, 82vw); margin-bottom: 20px; }
+  .e1 { left: -4%; } .e2 { right: -4%; }
+
+  .carrossel-palco { grid-template-columns: 1fr; padding: 0 16px; }
+  .carrossel-peek { display: none; }
+  .slide-legenda h3 { font-size: 18px; }
+  .slide-legenda p { font-size: 11px; }
+
+  .destaque-miolo { grid-template-columns: 1fr; gap: 12px; padding-top: 72px; }
+  .destaque-produto { order: -1; width: min(56vw, 32svh); }
+  .acende { margin-top: 18px; }
+  .acende li { font-size: clamp(20px, 5.4vw, 28px); white-space: nowrap; }
+  .fecho { min-height: 62vh; }
+  .rodape-colunas { grid-template-columns: 1fr; }
+}
+
+/* ---------- movimento reduzido: tudo visível, nada se mexe ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .flut img, .rec-dot { animation: none; }
+  .js .palavra-logo, .js .vaga, .js .topo-texto, .js .topo-lado, .js [data-revela], .js [data-letras] .l { opacity: 1; transform: none; filter: none; transition: none; }
+  .produto, .flut, .variante-texto { transition: opacity .2s; }
+}

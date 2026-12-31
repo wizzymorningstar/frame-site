@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<!--
+  FRAME — Produtora Audiovisual (Site Oficial)
+
+  Ideia: A Sony FX30 (e a lente cinema na opção Comerciais) nasce recortada na frente da logo FRAME gigante sobre a timeline viva do Premiere em amarelo e grafite, viaja até a apresentação e abre para o carrossel cinematográfico de frames reais.
+  Pico (a transição de impacto): O equipamento do topo (Sony FX30 ou Lente Cinema) desce inclinado pela régua de timecode e pousa com passagem de bastão limpa na seção de apresentação.
+  Paleta: Exclusivamente preto/grafite de cinema, branco e o amarelo oficial da FRAME (#FBB901).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FRAME — Produtora Audiovisual</title>
+  <meta name="description" content="FRAME Produtora Audiovisual. Experiência cinematográfica, direção de cena e edição rítmica do set à ilha.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="preload" as="image" href="img/produto-1.png">
+  <link rel="preload" as="image" href="img/logo-frame.png">
+</head>
+<body>
+
+<nav class="menu" aria-label="Navegação principal">
+  <a class="marca" href="#topo" aria-label="FRAME — Início">
+    <img src="img/logo-frame.png" alt="FRAME" width="112" height="36">
+  </a>
+  <div class="menu-timecode" aria-hidden="true">
+    <span class="rec-dot"></span>
+    <span id="tc-hud">00:00:00:00</span>
+    <span class="tc-fps">24 FPS</span>
+  </div>
+  <div class="menu-links">
+    <a href="#apresenta">A Produtora</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#destaque">Na Ilha</a>
+  </div>
+  <a class="botao botao-acento" href="#fecho">Orçar projeto</a>
+</nav>
+
+<main>
+
+<!-- ============ CENA 1 — TOPO: timeline do Premiere ao fundo, logo FRAME gigante, Sony FX30 / Lente recortada na frente ============ -->
+<header class="topo" id="topo" data-variante="1">
+  <div class="topo-fundo" aria-hidden="true">
+    <canvas class="timeline-bg" data-timeline-bg></canvas>
+    <div class="timeline-fallback"></div>
+    <div class="topo-vinheta"></div>
+    <div class="topo-brilho"></div>
+
+    <!-- Logo FRAME gigante atrás da câmera / lente -->
+    <div class="palavra-logo">
+      <img src="img/logo-frame.png" alt="">
+    </div>
+
+    <!-- Equipamentos reais flutuando por opção -->
+    <div class="flutuantes ativo" data-v="1">
+      <div class="flut f1" style="--d:26"><img src="img/extra-claquete.png" alt=""></div>
+      <div class="flut f2" style="--d:16"><img src="img/extra-cartao.png" alt=""></div>
+      <div class="flut f3" style="--d:34"><img src="img/extra-bateria.png" alt=""></div>
+      <div class="flut f4" style="--d:12"><img src="img/extra-microfone.png" alt=""></div>
+    </div>
+    <div class="flutuantes" data-v="2">
+      <div class="flut f1" style="--d:26"><img src="img/extra-monitor.png" alt=""></div>
+      <div class="flut f2" style="--d:16"><img src="img/extra-claquete.png" alt=""></div>
+      <div class="flut f3" style="--d:34"><img src="img/extra-cartao.png" alt=""></div>
+      <div class="flut f4" style="--d:12"><img src="img/extra-bateria.png" alt=""></div>
+    </div>
+
+    <!-- Régua inferior estilo timeline do Premiere -->
+    <div class="regua-premiere">
+      <span>00:00:00:00</span>
+      <span>00:00:08:00</span>
+      <span>00:00:16:00</span>
+      <span>00:00:24:00</span>
+      <span>00:00:32:00</span>
+      <span>00:00:40:00</span>
+      <span>00:00:48:00</span>
+    </div>
+  </div>
+
+  <!-- Vaga do equipamento fora do .topo-fundo (overflow:hidden) para viajar inteiro sem cortes -->
+  <div class="vaga" id="vaga">
+    <div class="viajante" id="viajante">
+      <img class="produto ativo" data-v="1" data-inteiro src="img/produto-1.png" alt="Sony FX30 Cinema Line — Aftermovies e Eventos">
+      <img class="produto" data-v="2" data-inteiro src="img/produto-lente.png" alt="Lente Cinema Prime — Comerciais e Marcas">
+    </div>
+  </div>
+
+  <div class="topo-texto">
+    <h1 class="rotulo">FRAME <span>· Produtora Audiovisual</span></h1>
+    <div class="variante-textos">
+      <div class="variante-texto ativo" data-v="1">
+        <p class="variante-nome">Aftermovies <em>&amp; Eventos</em></p>
+        <p class="variante-desc">Captação ágil em 4K e corte no ritmo da emoção pra transformar cada instante em filme.</p>
+      </div>
+      <div class="variante-texto" data-v="2">
+        <p class="variante-nome">Comerciais <em>&amp; Marcas</em></p>
+        <p class="variante-desc">Direção de fotografia com ótica cinema, luz precisa e narrativa criada pra marcar presença desde o primeiro quadro.</p>
+      </div>
+    </div>
+    <div class="topo-acoes">
+      <a class="botao botao-acento" href="#fecho">Orçar projeto</a>
+      <a class="botao botao-fio" href="#projetos">Ver projetos</a>
+    </div>
+  </div>
+
+  <div class="topo-lado">
+    <p class="lado-titulo">Troque a faixa <br>na timeline</p>
+    <div class="trocador" role="group" aria-label="Trocar o formato de produção em destaque">
+      <button type="button" data-v="1" aria-pressed="true">
+        <img src="img/produto-1.png" alt="">
+        <span>Aftermovies &amp; Eventos</span>
+      </button>
+      <button type="button" data-v="2" aria-pressed="false">
+        <img src="img/produto-lente.png" alt="">
+        <span>Comerciais &amp; Marcas</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ CENA 2 — APRESENTAÇÃO: a Sony FX30 / Lente viaja inclinada e pousa aqui ============ -->
+<section class="apresenta" id="apresenta">
+  <div class="apresenta-tracks" aria-hidden="true">
+    <div class="track-line v-track"><span>V2</span><i style="left:8%;width:24%"></i><i style="left:44%;width:32%"></i><i style="left:82%;width:14%"></i></div>
+    <div class="track-line a-track"><span>A1</span><i style="left:4%;width:42%"></i><i style="left:52%;width:40%"></i></div>
+  </div>
+
+  <div class="parada" id="parada-1" data-parada>
+    <img class="produto ativo" data-v="1" data-inteiro src="img/produto-1.png" alt="Sony FX30 Cinema Line">
+    <img class="produto" data-v="2" data-inteiro src="img/produto-lente.png" alt="Lente Cinema Prime">
+    <img class="em-volta e1" src="img/extra-lente.png" alt="" data-revela="crescer">
+    <img class="em-volta e2" src="img/extra-monitor.png" alt="" data-revela="crescer" data-atraso="120">
+  </div>
+
+  <div class="apresenta-texto">
+    <p class="track-tag">SEQ_01 · DO SET À ILHA</p>
+    <h2 class="titulo" data-letras>Cada frame entra <em>no tempo certo.</em></h2>
+    <p class="subtitulo-editorial" data-revela="surgir" data-atraso="200">Captação de cinema, corte que prende o olhar</p>
+    <ul class="pontos">
+      <li data-revela="subir">
+        <b>V1</b>
+        <div><strong>Experiência cinematográfica</strong><span>Textura de cinema, cor fiel e sensibilidade real pra captar o que acontece uma vez só.</span></div>
+      </li>
+      <li data-revela="subir" data-atraso="120">
+        <b>A1</b>
+        <div><strong>Som que dita o ritmo</strong><span>Captação limpa no set e sound design construído junto com o corte, não colado depois.</span></div>
+      </li>
+      <li data-revela="subir" data-atraso="240">
+        <b>FX</b>
+        <div><strong>Finalização na timeline</strong><span>Edição multifaixa, color grading consistente e entrega pronta pra tela grande ou vertical.</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CENA 3 — ESCOLHA SEU PROJETO: Carrossel cinematográfico com frames reais ============ -->
+<section class="projetos" id="projetos">
+  <div class="projetos-topo">
+    <p class="track-tag">TIMELINE · FRAMES REAIS</p>
+    <h2 class="titulo" data-letras>Escolha o corte <em>do seu projeto</em></h2>
+    <p class="subtitulo-editorial" data-revela="surgir" data-atraso="200">Estética cinematográfica em cada detalhe</p>
+  </div>
+
+  <div class="carrossel" id="carrossel" role="region" aria-roledescription="carrossel" aria-label="Frames de produções da FRAME">
+    <div class="carrossel-palco">
+      <button type="button" class="carrossel-peek peek-esq" id="peek-esq" aria-label="Ver frame anterior">
+        <img src="img/frame-2.jpg" alt="">
+      </button>
+
+      <figure class="carrossel-principal" id="carrossel-principal">
+        <img id="slide-img" src="img/frame-1.jpg" alt="Aftermovie de evento — momento de celebração captado pela FRAME" data-inteiro>
+        <div class="slide-grad" aria-hidden="true"></div>
+        <figcaption class="slide-legenda">
+          <h3 id="slide-titulo">CELEBRAÇÃO &amp; RITMO</h3>
+          <p id="slide-sub">Aftermovies &amp; Eventos · FRAME</p>
+        </figcaption>
+      </figure>
+
+      <button type="button" class="carrossel-peek peek-dir" id="peek-dir" aria-label="Ver próximo frame">
+        <img src="img/frame-2.jpg" alt="">
+      </button>
+    </div>
+
+    <div class="carrossel-controles">
+      <button type="button" class="car-btn" id="car-prev" aria-label="Frame anterior">←</button>
+      <div class="car-indicadores" id="car-indicadores">
+        <button type="button" class="car-dot ativo" data-idx="0" aria-label="Frame 1" aria-current="true"></button>
+        <button type="button" class="car-dot" data-idx="1" aria-label="Frame 2" aria-current="false"></button>
+      </div>
+      <span class="car-contador" id="car-contador">01 / 02</span>
+      <button type="button" class="car-btn" id="car-next" aria-label="Próximo frame">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CENA 4 — NA ILHA (CENA PRESA CURTA): timecode avança, etapas acendem, FX30 gira em cena ============ -->
+<section class="destaque" id="destaque" data-presa data-telas="2.0" data-etapas="3">
+  <div class="palco">
+    <div class="destaque-miolo">
+      <div class="destaque-texto">
+        <p class="cartao-linha destaque-tc">ILHA DE EDIÇÃO · <span id="ilha-tc">00:00:00:00</span></p>
+        <h2 class="titulo">Do REC ao <em>export final</em></h2>
+        <ul class="acende">
+          <li>Edição rítmica no Premiere</li>
+          <li>Sound design &amp; mixagem</li>
+          <li>Color grading cinematográfico</li>
+        </ul>
+      </div>
+      <div class="destaque-produto">
+        <img src="img/produto-2.png" alt="Sony FX30 com monitor externo e lente cinema" data-inteiro data-gira>
+      </div>
+    </div>
+    <div class="ilha-playhead-bar" aria-hidden="true">
+      <div class="ilha-playhead-fill"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CENA 5 — FECHO: timeline viva do Premiere repetida ao fundo (sem câmeras) e UMA chamada ============ -->
+<section class="fecho" id="fecho">
+  <div class="fecho-fundo" aria-hidden="true">
+    <canvas class="timeline-bg" data-timeline-bg></canvas>
+    <div class="timeline-fallback"></div>
+    <div class="fecho-vinheta"></div>
+    <div class="fecho-brilho"></div>
+  </div>
+
+  <div class="fecho-conteudo">
+    <p class="selo-fecho" data-revela="surgir">PRÓXIMA PRODUÇÃO</p>
+    <h2 class="titulo" data-letras>Vamos colocar sua ideia <em>na timeline</em></h2>
+    <p class="subtitulo-editorial fecho-sub" data-revela="surgir" data-atraso="180">Aftermovies, eventos e filmes comerciais com assinatura FRAME</p>
+    <div class="fecho-acoes">
+      <a class="botao botao-acento" href="https://wa.me/?text=Ol%C3%A1%20FRAME!%20Quero%20or%C3%A7ar%20um%20projeto%20audiovisual." target="_blank" rel="noopener">Orçar projeto no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="rodape-colunas">
+    <div>
+      <a class="marca" href="#topo" aria-label="FRAME — Voltar ao topo">
+        <img src="img/logo-frame.png" alt="FRAME" width="120" height="38">
+      </a>
+      <p>Produtora audiovisual. Experiência cinematográfica, direção e pós-produção pensadas quadro a quadro.</p>
+    </div>
+    <div>
+      <h3>Formatos</h3>
+      <a href="#topo">Aftermovies &amp; Eventos</a>
+      <a href="#topo">Comerciais &amp; Marcas</a>
+    </div>
+    <div>
+      <h3>Navegação</h3>
+      <a href="#apresenta">A Produtora</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#destaque">Na Ilha</a>
+      <a href="#fecho">Orçar projeto</a>
+    </div>
+  </div>
+  <div class="rodape-base">
+    <span>FRAME · Produtora Audiovisual</span>
+    <span>24 FPS · Cinema Workflow</span>
+  </div>
+</footer>
+
+<!-- Lightbox para ampliar o frame do carrossel -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Visualização do frame">
+  <button type="button" class="lightbox-fechar" id="lightbox-fechar" aria-label="Fechar visualização">✕</button>
+  <figure class="lightbox-caixa">
+    <img id="lightbox-img" src="img/frame-1.jpg" alt="">
+    <figcaption>
+      <strong id="lightbox-titulo">CELEBRAÇÃO &amp; RITMO</strong>
+      <span id="lightbox-sub">Aftermovies &amp; Eventos · FRAME</span>
+    </figcaption>
+  </figure>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
